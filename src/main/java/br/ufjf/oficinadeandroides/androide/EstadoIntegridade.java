@@ -5,7 +5,7 @@
 package br.ufjf.oficinadeandroides.androide;
 
 /**
- *
+ * Representa os possíveis estados de integridade de um androide.
  * @author Heitor Tetzner Pereira
  */
 public enum EstadoIntegridade {

@@ -5,9 +5,25 @@
 package br.ufjf.oficinadeandroides.androide;
 
 /**
- *
- * @author heitortp
+ * Representa os estados de carga da bateria de um androide.
+ * @author Heitor Tetzner Pereira
  */
 public enum EstadoBateria {
-    
+    CARREGADO("Carregado"),
+    BATERIA_BAIXA("Bateria Baixa");
+
+    private final String descricao;
+
+    EstadoBateria(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    @Override
+    public String toString() {
+        return descricao;
+    }
 }
