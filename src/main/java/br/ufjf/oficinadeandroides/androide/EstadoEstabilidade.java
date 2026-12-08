@@ -5,9 +5,27 @@
 package br.ufjf.oficinadeandroides.androide;
 
 /**
- *
- * @author heitortp
+ * Representa os estados de estabilidade de software e IA de um androide.
+ * 
+ * @author Heitor Tetzner Pereira
  */
-public enum EstadoEstabilidade {
-    
+public enum EstadoEstabilidade implements EstadoAtributo {
+    ESTAVEL("Estável"),
+    INSTAVEL("Instável");
+
+    private final String descricao;
+
+    EstadoEstabilidade(String descricao) {
+        this.descricao = descricao;
+    }
+
+    @Override
+    public String getDescricao() {
+        return descricao;
+    }
+
+    @Override
+    public String toString() {
+        return descricao;
+    }
 }
