@@ -6,8 +6,26 @@ package br.ufjf.oficinadeandroides.androide;
 
 /**
  *
- * @author heitortp
+ * @author Heitor Tetzner Pereira
  */
 public enum EstadoIntegridade {
-    
+    OPERACIONAL("Operacional"),
+    ATENCAO("Atenção"),
+    CRITICO("Crítico"),
+    DESATIVADO("Desativado");
+
+    private final String descricao;
+
+    EstadoIntegridade(String descricao) {
+        this.descricao = descricao;
+    }
+
+    public String getDescricao() {
+        return descricao;
+    }
+
+    @Override
+    public String toString() {
+        return descricao;
+    }
 }

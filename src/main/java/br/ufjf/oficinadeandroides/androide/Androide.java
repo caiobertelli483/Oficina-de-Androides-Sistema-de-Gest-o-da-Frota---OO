@@ -6,7 +6,7 @@ package br.ufjf.oficinadeandroides.androide;
 
 /**
  *
- * @author heitortp
+ * @author Heitor Tetzner Pereira
  */
 public class Androide {
     
