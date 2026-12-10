@@ -116,5 +116,240 @@ public abstract class Androide {
         return EstadoIntegridade.OPERACIONAL;
     }
 
+        public EstadoBateria getEstadoBateria() {
+        return (bateria < 50) ? EstadoBateria.BATERIA_BAIXA : EstadoBateria.CARREGADO;
+    }
+
+    public EstadoLubrificacao getEstadoLubrificacao() {
+        return (lubrificacao < 50) ? EstadoLubrificacao.RESSECADO : EstadoLubrificacao.LUBRIFICADO;
+    }
+
+    public EstadoEstabilidade getEstadoEstabilidade() {
+        return (estabilidade < 50) ? EstadoEstabilidade.INSTAVEL : EstadoEstabilidade.ESTAVEL;
+    }
+
+    // --- Métodos Internos de Alteração de Atributos ---
+
+    protected void alterarBateria(int delta) {
+        this.bateria = limitar(this.bateria + delta);
+    }
+
+    protected void alterarLubrificacao(int delta) {
+        this.lubrificacao = limitar(this.lubrificacao + delta);
+    }
+
+    protected void alterarEstabilidade(int delta) {
+        this.estabilidade = limitar(this.estabilidade + delta);
+    }
+
+    /**
+     * Adiciona experiência e dispara automaticamente a atualização de firmware
+     * sempre que o androide atingir 100 pontos e subir de nível.
+     */
+    protected void adicionarExperiencia(int ganho) {
+        if (ganho <= 0) return;
+
+        if (this.nivel == 99) {
+            this.experiencia = Math.min(99, this.experiencia + ganho);
+            return;
+        }
+
+        int totalExp = this.experiencia + ganho;
+        while (totalExp >= 100 && this.nivel < 99) {
+            totalExp -= 100;
+            this.nivel++;
+            aplicarBeneficioFirmware();
+        }
+
+        if (this.nivel == 99) {
+            this.experiencia = Math.min(99, totalExp);
+        } else {
+            this.experiencia = totalExp;
+        }
+    }
+
+    protected void validarAtivo() throws AndroideDesativadoException {
+        if (!isAtivo()) {
+            throw new AndroideDesativadoException(
+                "O androide " + nome + " está desativado (Integridade = 0) e não pode realizar atividades."
+            );
+        }
+    }
+
+    protected void registrarAtividadeRealizada(boolean foiRecarga) {
+        this.ultimaAtividadeRecarga = foiRecarga;
+    }
+
+    // --- Exibição ---
+
+    public String exibirInformacoes() {
+        return String.format(
+            "Modelo: %s | Nome: %s | Idade: %d | Nível: %d | Exp: %d | Bateria: %d | Lubrificação: %d | Estabilidade: %d | Integridade: %d",
+            getNomeModelo(), nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade, getIntegridade()
+        );
+    }
+
+    public String exibirEstadoAtual() {
+        return String.format(
+            "[%s - %s] Integridade: %s (%d) | Bateria: %s (%d) | Lubrificação: %s (%d) | Estabilidade: %s (%d)",
+            getNomeModelo(), nome,
+            getEstadoIntegridade(), getIntegridade(),
+            getEstadoBateria(), bateria,
+            getEstadoLubrificacao(), lubrificacao,
+            getEstadoEstabilidade(), estabilidade
+        );
+    }
+
+    // --- Atividades Padrão ---
+
+    public void treinarNoCircuito() throws AndroideDesativadoException, RequisitoAtividadeException {
+        validarAtivo();
+        if (getIntegridade() <= 40 || bateria < 20 || lubrificacao < 20) {
+            throw new RequisitoAtividadeException(
+                "Requisitos não atendidos para Treinar no Circuito (Integridade > 40, Bateria >= 20, Lubrificação >= 20)."
+            );
+        }
+
+        int mod = getModificadorNivel();
+        int ganhoExp = Math.max(0, getExpBaseTreino() - mod);
+        int custoBat = getCustoBateriaTreino() + mod;
+        int custoLub = getCustoLubrificacaoTreino() + mod;
+
+        alterarBateria(-custoBat);
+        alterarLubrificacao(-custoLub);
+        adicionarExperiencia(ganhoExp);
+        registrarAtividadeRealizada(false);
+    }
+
+    public void mapearSetor() throws AndroideDesativadoException, RequisitoAtividadeException {
+        validarAtivo();
+        if (getIntegridade() <= 20 || bateria < 15 || lubrificacao < 15) {
+            throw new RequisitoAtividadeException(
+                "Requisitos não atendidos para Mapear Setor (Integridade > 20, Bateria >= 15, Lubrificação >= 15)."
+            );
+        }
+
+        int mod = getModificadorNivel();
+        int ganhoExp = Math.max(0, getExpBaseMapeamento() - mod);
+        int custoBat = getCustoBateriaMapeamento() + mod;
+        int custoLub = getCustoLubrificacaoMapeamento() + mod;
+        int deltaEst = getDeltaEstabilidadeMapeamento();
+
+        alterarBateria(-custoBat);
+        alterarLubrificacao(-custoLub);
+        if (deltaEst < 0) {
+            alterarEstabilidade(deltaEst - mod); // Consumo sofre modificador
+        } else {
+            alterarEstabilidade(deltaEst);       // Ganho não sofre modificador
+        }
+        adicionarExperiencia(ganhoExp);
+        registrarAtividadeRealizada(false);
+    }
+
+    public void executarDiagnostico() throws AndroideDesativadoException, RequisitoAtividadeException {
+        validarAtivo();
+        if (getIntegridade() <= 20 || bateria < 50 || lubrificacao < 50) {
+            throw new RequisitoAtividadeException(
+                "Requisitos não atendidos para Executar Diagnóstico (Integridade > 20, Bateria >= 50, Lubrificação >= 50)."
+            );
+        }
+
+        int mod = getModificadorNivel();
+        int ganhoEst = getGanhoEstabilidadeDiagnostico();
+        int custoBat = getCustoBateriaDiagnostico() + mod;
+        int custoLub = getCustoLubrificacaoDiagnostico() + mod;
+
+        alterarBateria(-custoBat);
+        alterarLubrificacao(-custoLub);
+        alterarEstabilidade(ganhoEst);
+        registrarAtividadeRealizada(false);
+    }
+
+    public void lubrificar(Insumo insumo)
+            throws AndroideDesativadoException, RequisitoAtividadeException, InsumoIncompativelException {
+        validarAtivo();
+        if (lubrificacao >= 90) {
+            throw new RequisitoAtividadeException(
+                "O androide já está com lubrificação >= 90 e não pode ser lubrificado."
+            );
+        }
+        if (insumo == null || !aceitaInsumo(insumo)) {
+            throw new InsumoIncompativelException(
+                "O insumo " + insumo + " não é compatível com o modelo " + getNomeModelo() + "."
+            );
+        }
+
+        alterarLubrificacao(insumo.getBonusLubrificacao());
+        registrarAtividadeRealizada(false);
+    }
+
+    public void recarregar() throws AndroideDesativadoException, RequisitoAtividadeException {
+        validarAtivo();
+        if (bateria >= 90) {
+            throw new RequisitoAtividadeException(
+                "O androide já está com bateria >= 90 e não pode recarregar."
+            );
+        }
+        if (ultimaAtividadeRecarga) {
+            throw new RequisitoAtividadeException(
+                "O androide não pode recarregar duas vezes seguidas. Realize outra atividade antes."
+            );
+        }
+
+        alterarBateria(getGanhoBateriaRecarga());
+        registrarAtividadeRealizada(true);
+    }
+
+    public void disputarCompeticao() throws AndroideDesativadoException, RequisitoAtividadeException {
+        validarAtivo();
+        if (getIntegridade() <= 40 || bateria < 50 || lubrificacao < 50) {
+            throw new RequisitoAtividadeException(
+                "Requisitos vitais não atendidos para Competição (Integridade > 40, Bateria >= 50, Lubrificação >= 50)."
+            );
+        }
+        if (nivel == 0 || nivel % 15 != 0) {
+            throw new RequisitoAtividadeException(
+                "Apenas androides em níveis múltiplos de 15 maiores que zero (15, 30, 45...) podem competir."
+            );
+        }
+        if (competicoesDisputadas.contains(nivel)) {
+            throw new RequisitoAtividadeException(
+                "Este androide já disputou a competição da categoria de nível " + nivel + "."
+            );
+        }
+
+        int mod = getModificadorNivel();
+        int nivelAtual = this.nivel; // Guarda o nível da categoria antes de ganhar exp
+
+        int ganhoExp = Math.max(0, getExpBaseCompeticao() - mod);
+        int custoBat = getCustoBateriaCompeticao() + mod;
+        int custoLub = getCustoLubrificacaoCompeticao() + mod;
+        int deltaEst = getDeltaEstabilidadeCompeticao();
+
+        alterarBateria(-custoBat);
+        alterarLubrificacao(-custoLub);
+        if (deltaEst < 0) {
+            alterarEstabilidade(deltaEst - mod);
+        } else {
+            alterarEstabilidade(deltaEst);
+        }
+
+        competicoesDisputadas.add(nivelAtual);
+        adicionarExperiencia(ganhoExp);
+        registrarAtividadeRealizada(false);
+    }
+
+    /**
+     * Desgaste natural aplicado ao final de cada turno (5 unidades de tempo).
+     * Não sofre modificador de nível.
+     */
+    public void sofrerDesgasteTurno() {
+        if (!isAtivo()) return;
+        alterarBateria(-getDesgasteBateriaTurno());
+        alterarLubrificacao(-getDesgasteLubrificacaoTurno());
+        alterarEstabilidade(-getDesgasteEstabilidadeTurno());
+    }
+
+    
 
 }
