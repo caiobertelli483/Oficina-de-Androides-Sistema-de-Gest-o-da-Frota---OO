@@ -4,6 +4,16 @@
  */
 package br.ufjf.oficinadeandroides.habilidade;
 
+/**
+ * Habilidade especial de androides que aprendem sozinhos em simulação
+ * (Falcão Orbital).
+ * 
+ * <p>Só pode ser usada uma vez por faixa de 10 níveis (0-9, 10-19,
+ * 20-29, ...). O controle dessa trava é responsabilidade da classe
+ * que implementa a interface, pois interfaces não guardam estado.</p>
+ * 
+ * @author Davi Souza Mostaro
+ */
 
 public interface Autodidata {
     void aprenderPorReforco();

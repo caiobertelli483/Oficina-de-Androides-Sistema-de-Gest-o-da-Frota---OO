@@ -8,8 +8,14 @@ import java.util.HashMap;
 import java.util.Map;
 
 /**
- *
- * @author heitortp
+ * Almoxerifado da oficina: guarda a quantidade disponível de cada
+ * {@link Insumo} usado na lubrificação dos androides.
+ * 
+ * <p>Todo insumo começa com 0 unidade. As quantidades iniciais são 
+ * carregadas de {@code dados/estoque.csv} por meio de
+ * {@link #definirQuantidade(Insumo, int)}.</p>
+ * 
+ * @author Davi Souza Mostaro
  */
 public class Almoxarifado {
     private Map<Insumo, Integer> estoque = new HashMap<>();

@@ -5,8 +5,13 @@
 package br.ufjf.oficinadeandroides.almoxarifado;
 
 /**
- *
- * @author heitortp
+ * Insumos de lubrificação guardados no almoxerifado da oficina.
+ * Cada insumo informa quantos pontos de Lubrificação acrescenta ao androide que o utiliza.
+ * 
+ * <p>A compatibilidade entre insumo e modelo de androide não é definida aqui, póis não é herdada entre modelos
+ * (por exemplo, o Falcão Orbital não pode usar Óleo Sintético Leve, embora seja um Falcão).</p>
+ * 
+ * @author Davi Souza Mostaro
  */
 public enum Insumo {
     OLEO_SINTETICO(20),
@@ -17,7 +22,7 @@ public enum Insumo {
     GRAXA_ALTA_PRESSAO(35),
     KIT_MANUTENCAO(50);
     
-    private int bonusLubrificacao;
+    private final int bonusLubrificacao;
     
     Insumo(int bonusLubrificacao){
         this.bonusLubrificacao = bonusLubrificacao;

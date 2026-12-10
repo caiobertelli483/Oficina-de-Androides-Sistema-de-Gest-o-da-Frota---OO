@@ -4,6 +4,14 @@
  */
 package br.ufjf.oficinadeandroides.habilidade;
 
+/**
+ * Habilidade especial de androides capazes de voar (Falcão e Falcão Orbital).
+ * 
+ * <p>Usar a habilidade exige androide ativo (Integridade maior que 0) e 
+ * conta como uma atividade para a passagem do tempo.</p>
+ * 
+ * @author Davi Souza Mostaro
+ */
 
 public interface Voador {
     void voar();
