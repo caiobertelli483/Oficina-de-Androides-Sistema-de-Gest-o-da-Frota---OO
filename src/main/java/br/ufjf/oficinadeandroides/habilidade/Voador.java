@@ -6,5 +6,5 @@ package br.ufjf.oficinadeandroides.habilidade;
 
 
 public interface Voador {
-    
+    void voar();
 }
