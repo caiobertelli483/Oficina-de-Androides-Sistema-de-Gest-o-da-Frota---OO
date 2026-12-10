@@ -4,14 +4,17 @@
  */
 package br.ufjf.oficinadeandroides.androide;
 
+import br.ufjf.oficinadeandroides.almoxarifado.Insumo;
+import br.ufjf.oficinadeandroides.excecao.AndroideDesativadoException;
+import br.ufjf.oficinadeandroides.excecao.RequisitoAtividadeException;
+import br.ufjf.oficinadeandroides.excecao.InsumoIncompativelException;
+
 import java.util.HashSet;
+import java.util.Objects;
 import java.util.Set;
 
 /**
- * Classe base abstrata que representa um androide autônomo da oficina.
- * Centraliza atributos vitais, regras de progressão, cálculo de integridade
- * e validações gerais de atividades.
- * 
+ *
  * @author Heitor Tetzner Pereira
  */
 public abstract class Androide {
@@ -27,18 +30,12 @@ public abstract class Androide {
     private boolean ultimaAtividadeRecarga;
     private final Set<Integer> competicoesDisputadas;
 
-    /**
-     * Construtor utilizado no cadastro via menu (valores iniciais padrão).
-     */
     protected Androide(String nome, int idade) {
         this(nome, idade, 0, 0, 80, 80, 80);
     }
 
-    /**
-     * Construtor completo utilizado no carregamento/importação via CSV.
-     */
     protected Androide(String nome, int idade, int nivel, int experiencia,
-                       int bateria, int lubrificacao, int estabilidade) {
+            int bateria, int lubrificacao, int estabilidade) {
         if (nome == null || nome.trim().isEmpty()) {
             throw new IllegalArgumentException("O nome do androide não pode ser vazio.");
         }
@@ -58,12 +55,14 @@ public abstract class Androide {
     }
 
     private int limitar(int valor) {
-        if (valor < 0) return 0;
-        if (valor > 99) return 99;
+        if (valor < 0) {
+            return 0;
+        }
+        if (valor > 99) {
+            return 99;
+        }
         return valor;
     }
-
-    // --- Getters e Cálculos de Estado ---
 
     public String getNome() {
         return nome;
@@ -110,13 +109,19 @@ public abstract class Androide {
 
     public EstadoIntegridade getEstadoIntegridade() {
         int integridade = getIntegridade();
-        if (integridade == 0) return EstadoIntegridade.DESATIVADO;
-        if (integridade < 40) return EstadoIntegridade.CRITICO;
-        if (integridade <= 70) return EstadoIntegridade.ATENCAO;
+        if (integridade == 0) {
+            return EstadoIntegridade.DESATIVADO;
+        }
+        if (integridade < 40) {
+            return EstadoIntegridade.CRITICO;
+        }
+        if (integridade <= 70) {
+            return EstadoIntegridade.ATENCAO;
+        }
         return EstadoIntegridade.OPERACIONAL;
     }
 
-        public EstadoBateria getEstadoBateria() {
+    public EstadoBateria getEstadoBateria() {
         return (bateria < 50) ? EstadoBateria.BATERIA_BAIXA : EstadoBateria.CARREGADO;
     }
 
@@ -127,8 +132,6 @@ public abstract class Androide {
     public EstadoEstabilidade getEstadoEstabilidade() {
         return (estabilidade < 50) ? EstadoEstabilidade.INSTAVEL : EstadoEstabilidade.ESTAVEL;
     }
-
-    // --- Métodos Internos de Alteração de Atributos ---
 
     protected void alterarBateria(int delta) {
         this.bateria = limitar(this.bateria + delta);
@@ -142,12 +145,10 @@ public abstract class Androide {
         this.estabilidade = limitar(this.estabilidade + delta);
     }
 
-    /**
-     * Adiciona experiência e dispara automaticamente a atualização de firmware
-     * sempre que o androide atingir 100 pontos e subir de nível.
-     */
     protected void adicionarExperiencia(int ganho) {
-        if (ganho <= 0) return;
+        if (ganho <= 0) {
+            return;
+        }
 
         if (this.nivel == 99) {
             this.experiencia = Math.min(99, this.experiencia + ganho);
@@ -171,7 +172,7 @@ public abstract class Androide {
     protected void validarAtivo() throws AndroideDesativadoException {
         if (!isAtivo()) {
             throw new AndroideDesativadoException(
-                "O androide " + nome + " está desativado (Integridade = 0) e não pode realizar atividades."
+                    "O androide " + nome + " está desativado (Integridade = 0) e não pode realizar atividades."
             );
         }
     }
@@ -180,33 +181,29 @@ public abstract class Androide {
         this.ultimaAtividadeRecarga = foiRecarga;
     }
 
-    // --- Exibição ---
-
     public String exibirInformacoes() {
         return String.format(
-            "Modelo: %s | Nome: %s | Idade: %d | Nível: %d | Exp: %d | Bateria: %d | Lubrificação: %d | Estabilidade: %d | Integridade: %d",
-            getNomeModelo(), nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade, getIntegridade()
+                "Modelo: %s | Nome: %s | Idade: %d | Nível: %d | Exp: %d | Bateria: %d | Lubrificação: %d | Estabilidade: %d | Integridade: %d",
+                getNomeModelo(), nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade, getIntegridade()
         );
     }
 
     public String exibirEstadoAtual() {
         return String.format(
-            "[%s - %s] Integridade: %s (%d) | Bateria: %s (%d) | Lubrificação: %s (%d) | Estabilidade: %s (%d)",
-            getNomeModelo(), nome,
-            getEstadoIntegridade(), getIntegridade(),
-            getEstadoBateria(), bateria,
-            getEstadoLubrificacao(), lubrificacao,
-            getEstadoEstabilidade(), estabilidade
+                "[%s - %s] Integridade: %s (%d) | Bateria: %s (%d) | Lubrificação: %s (%d) | Estabilidade: %s (%d)",
+                getNomeModelo(), nome,
+                getEstadoIntegridade(), getIntegridade(),
+                getEstadoBateria(), bateria,
+                getEstadoLubrificacao(), lubrificacao,
+                getEstadoEstabilidade(), estabilidade
         );
     }
-
-    // --- Atividades Padrão ---
 
     public void treinarNoCircuito() throws AndroideDesativadoException, RequisitoAtividadeException {
         validarAtivo();
         if (getIntegridade() <= 40 || bateria < 20 || lubrificacao < 20) {
             throw new RequisitoAtividadeException(
-                "Requisitos não atendidos para Treinar no Circuito (Integridade > 40, Bateria >= 20, Lubrificação >= 20)."
+                    "Requisitos não atendidos para Treinar no Circuito (Integridade > 40, Bateria >= 20, Lubrificação >= 20)."
             );
         }
 
@@ -225,7 +222,7 @@ public abstract class Androide {
         validarAtivo();
         if (getIntegridade() <= 20 || bateria < 15 || lubrificacao < 15) {
             throw new RequisitoAtividadeException(
-                "Requisitos não atendidos para Mapear Setor (Integridade > 20, Bateria >= 15, Lubrificação >= 15)."
+                    "Requisitos não atendidos para Mapear Setor (Integridade > 20, Bateria >= 15, Lubrificação >= 15)."
             );
         }
 
@@ -238,9 +235,9 @@ public abstract class Androide {
         alterarBateria(-custoBat);
         alterarLubrificacao(-custoLub);
         if (deltaEst < 0) {
-            alterarEstabilidade(deltaEst - mod); // Consumo sofre modificador
+            alterarEstabilidade(deltaEst - mod);
         } else {
-            alterarEstabilidade(deltaEst);       // Ganho não sofre modificador
+            alterarEstabilidade(deltaEst);
         }
         adicionarExperiencia(ganhoExp);
         registrarAtividadeRealizada(false);
@@ -250,7 +247,7 @@ public abstract class Androide {
         validarAtivo();
         if (getIntegridade() <= 20 || bateria < 50 || lubrificacao < 50) {
             throw new RequisitoAtividadeException(
-                "Requisitos não atendidos para Executar Diagnóstico (Integridade > 20, Bateria >= 50, Lubrificação >= 50)."
+                    "Requisitos não atendidos para Executar Diagnóstico (Integridade > 20, Bateria >= 50, Lubrificação >= 50)."
             );
         }
 
@@ -270,12 +267,12 @@ public abstract class Androide {
         validarAtivo();
         if (lubrificacao >= 90) {
             throw new RequisitoAtividadeException(
-                "O androide já está com lubrificação >= 90 e não pode ser lubrificado."
+                    "O androide já está com lubrificação >= 90 e não pode ser lubrificado."
             );
         }
         if (insumo == null || !aceitaInsumo(insumo)) {
             throw new InsumoIncompativelException(
-                "O insumo " + insumo + " não é compatível com o modelo " + getNomeModelo() + "."
+                    "O insumo " + insumo + " não é compatível com o modelo " + getNomeModelo() + "."
             );
         }
 
@@ -287,12 +284,12 @@ public abstract class Androide {
         validarAtivo();
         if (bateria >= 90) {
             throw new RequisitoAtividadeException(
-                "O androide já está com bateria >= 90 e não pode recarregar."
+                    "O androide já está com bateria >= 90 e não pode recarregar."
             );
         }
         if (ultimaAtividadeRecarga) {
             throw new RequisitoAtividadeException(
-                "O androide não pode recarregar duas vezes seguidas. Realize outra atividade antes."
+                    "O androide não pode recarregar duas vezes seguidas. Realize outra atividade antes."
             );
         }
 
@@ -304,22 +301,22 @@ public abstract class Androide {
         validarAtivo();
         if (getIntegridade() <= 40 || bateria < 50 || lubrificacao < 50) {
             throw new RequisitoAtividadeException(
-                "Requisitos vitais não atendidos para Competição (Integridade > 40, Bateria >= 50, Lubrificação >= 50)."
+                    "Requisitos vitais não atendidos para Competição (Integridade > 40, Bateria >= 50, Lubrificação >= 50)."
             );
         }
         if (nivel == 0 || nivel % 15 != 0) {
             throw new RequisitoAtividadeException(
-                "Apenas androides em níveis múltiplos de 15 maiores que zero (15, 30, 45...) podem competir."
+                    "Apenas androides em níveis múltiplos de 15 maiores que zero (15, 30, 45...) podem competir."
             );
         }
         if (competicoesDisputadas.contains(nivel)) {
             throw new RequisitoAtividadeException(
-                "Este androide já disputou a competição da categoria de nível " + nivel + "."
+                    "Este androide já disputou a competição da categoria de nível " + nivel + "."
             );
         }
 
         int mod = getModificadorNivel();
-        int nivelAtual = this.nivel; // Guarda o nível da categoria antes de ganhar exp
+        int nivelAtual = this.nivel;
 
         int ganhoExp = Math.max(0, getExpBaseCompeticao() - mod);
         int custoBat = getCustoBateriaCompeticao() + mod;
@@ -339,17 +336,80 @@ public abstract class Androide {
         registrarAtividadeRealizada(false);
     }
 
-    /**
-     * Desgaste natural aplicado ao final de cada turno (5 unidades de tempo).
-     * Não sofre modificador de nível.
-     */
     public void sofrerDesgasteTurno() {
-        if (!isAtivo()) return;
+        if (!isAtivo()) {
+            return;
+        }
         alterarBateria(-getDesgasteBateriaTurno());
         alterarLubrificacao(-getDesgasteLubrificacaoTurno());
         alterarEstabilidade(-getDesgasteEstabilidadeTurno());
     }
 
-    
+    public abstract String getNomeModelo();
+
+    public abstract String getCodigoCsvModelo();
+
+    protected abstract void aplicarBeneficioFirmware();
+
+    protected abstract boolean aceitaInsumo(Insumo insumo);
+
+    protected abstract int getExpBaseTreino();
+
+    protected abstract int getCustoBateriaTreino();
+
+    protected abstract int getCustoLubrificacaoTreino();
+
+    protected abstract int getExpBaseMapeamento();
+
+    protected abstract int getCustoBateriaMapeamento();
+
+    protected abstract int getCustoLubrificacaoMapeamento();
+
+    protected abstract int getDeltaEstabilidadeMapeamento();
+
+    protected abstract int getGanhoEstabilidadeDiagnostico();
+
+    protected abstract int getCustoBateriaDiagnostico();
+
+    protected abstract int getCustoLubrificacaoDiagnostico();
+
+    protected abstract int getGanhoBateriaRecarga();
+
+    protected abstract int getExpBaseCompeticao();
+
+    protected abstract int getCustoBateriaCompeticao();
+
+    protected abstract int getCustoLubrificacaoCompeticao();
+
+    protected abstract int getDeltaEstabilidadeCompeticao();
+
+    protected abstract int getDesgasteBateriaTurno();
+
+    protected abstract int getDesgasteLubrificacaoTurno();
+
+    protected abstract int getDesgasteEstabilidadeTurno();
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        if (o == null || getClass() != o.getClass()) {
+            return false;
+        }
+        Androide androide = (Androide) o;
+        return idade == androide.idade
+                && nivel == androide.nivel
+                && experiencia == androide.experiencia
+                && bateria == androide.bateria
+                && lubrificacao == androide.lubrificacao
+                && estabilidade == androide.estabilidade
+                && Objects.equals(nome, androide.nome);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(getClass(), nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
+    }
 
 }
