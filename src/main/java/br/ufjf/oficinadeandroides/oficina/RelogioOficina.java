@@ -26,7 +26,7 @@ public class RelogioOficina {
         this.unidadesNoTurno = 0;
     }
     
-    public boolean avancarUnidade(){
+    public boolean avancarUnidadeTempo(){
         unidadesNoTurno++;
         if(unidadesNoTurno >= UNIDADES_POR_TURNO){
             unidadesNoTurno = 0;

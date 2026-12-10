@@ -8,7 +8,7 @@ package br.ufjf.oficinadeandroides.almoxarifado;
  * Insumos de lubrificação guardados no almoxerifado da oficina.
  * Cada insumo informa quantos pontos de Lubrificação acrescenta ao androide que o utiliza.
  * 
- * <p>A compatibilidade entre insumo e modelo de androide não é definida aqui, póis não é herdada entre modelos
+ * <p>A compatibilidade entre insumo e modelo de androide é decidida por cada modelo, póis não é herdada entre modelos
  * (por exemplo, o Falcão Orbital não pode usar Óleo Sintético Leve, embora seja um Falcão).</p>
  * 
  * @author Davi Souza Mostaro
