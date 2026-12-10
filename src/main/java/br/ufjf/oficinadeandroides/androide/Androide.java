@@ -190,12 +190,12 @@ public abstract class Androide {
 
     public String exibirEstadoAtual() {
         return String.format(
-                "[%s - %s] Integridade: %s (%d) | Bateria: %s (%d) | Lubrificação: %s (%d) | Estabilidade: %s (%d)",
-                getNomeModelo(), nome,
-                getEstadoIntegridade(), getIntegridade(),
-                getEstadoBateria(), bateria,
-                getEstadoLubrificacao(), lubrificacao,
-                getEstadoEstabilidade(), estabilidade
+            "[%s - %s] Integridade: %s | Bateria: %s | Lubrificação: %s | Estabilidade: %s",
+            getNomeModelo(), nome,
+            getEstadoIntegridade().formatarComValor(getIntegridade()),
+            getEstadoBateria().formatarComValor(bateria),
+            getEstadoLubrificacao().formatarComValor(lubrificacao),
+            getEstadoEstabilidade().formatarComValor(estabilidade)
         );
     }
 
