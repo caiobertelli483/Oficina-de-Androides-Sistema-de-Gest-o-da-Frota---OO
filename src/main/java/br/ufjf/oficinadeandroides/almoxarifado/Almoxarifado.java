@@ -4,7 +4,7 @@
  */
 package br.ufjf.oficinadeandroides.almoxarifado;
 
-import java.util.HashMap;
+import java.util.EnumMap;
 import java.util.Map;
 
 /**
@@ -18,7 +18,16 @@ import java.util.Map;
  * @author Davi Souza Mostaro
  */
 public class Almoxarifado {
-    private Map<Insumo, Integer> estoque = new HashMap<>();
+    private static final int LIMITE_REPOSICAO = 3;
+    private static final int QUANTIDADE_RESPOSTA = 5;
+    
+    private final Map<Insumo, Integer> estoque = new EnumMap<>(Insumo.class);
+    
+    public Almoxarifado(){
+        for (Insumo insumo : Insumo.values()){
+            estoque.put(insumo, 0);
+        }
+    }
     
     public void retirar(Insumo insumo){
         int qtd = getQuantidade(insumo);
@@ -29,9 +38,10 @@ public class Almoxarifado {
     }
     
     public void repor(){
-        for(Map.Entry<Insumo, Integer> entrada : estoque.entrySet()){
-            if(entrada.getValue() < 3){
-                entrada.setValue(entrada.getValue() + 5);
+        for(Insumo insumo : Insumo.values()){
+            int quantidade = getQuantidade(insumo);
+            if(quantidade < LIMITE_REPOSICAO){
+                estoque.put(insumo, quantidade + QUANTIDADE_RESPOSTA);
             }
         }
     }
