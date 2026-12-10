@@ -4,6 +4,9 @@
  */
 package br.ufjf.oficinadeandroides.habilidade;
 
+import br.ufjf.oficinadeandroides.excecao.AndroideDesativadoException;
+import br.ufjf.oficinadeandroides.excecao.RequisitoAtividadeException;
+
 /**
  * Habilidade especial de androides que aprendem sozinhos em simulação
  * (Falcão Orbital).
@@ -16,5 +19,5 @@ package br.ufjf.oficinadeandroides.habilidade;
  */
 
 public interface Autodidata {
-    void aprenderPorReforco();
+    void aprenderPorReforco() throws AndroideDesativadoException, RequisitoAtividadeException;
 }

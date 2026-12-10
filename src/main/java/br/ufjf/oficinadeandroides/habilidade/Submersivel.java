@@ -4,6 +4,8 @@
  */
 package br.ufjf.oficinadeandroides.habilidade;
 
+import br.ufjf.oficinadeandroides.excecao.AndroideDesativadoException;
+
 /**
  * Habilidade especial do modelo Nautilus.
  * 
@@ -14,5 +16,5 @@ package br.ufjf.oficinadeandroides.habilidade;
  */
 
 public interface Submersivel {
-    void submergir();
+    void submergir() throws AndroideDesativadoException;
 }

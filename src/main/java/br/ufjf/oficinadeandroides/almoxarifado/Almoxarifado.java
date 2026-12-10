@@ -6,6 +6,7 @@ package br.ufjf.oficinadeandroides.almoxarifado;
 
 import java.util.EnumMap;
 import java.util.Map;
+import br.ufjf.oficinadeandroides.excecao.EstoqueInsuficienteException;
 
 /**
  * Almoxerifado da oficina: guarda a quantidade disponível de cada
@@ -19,7 +20,7 @@ import java.util.Map;
  */
 public class Almoxarifado {
     private static final int LIMITE_REPOSICAO = 3;
-    private static final int QUANTIDADE_RESPOSTA = 5;
+    private static final int QUANTIDADE_REPOSTA = 5;
     
     private final Map<Insumo, Integer> estoque = new EnumMap<>(Insumo.class);
     
@@ -29,12 +30,13 @@ public class Almoxarifado {
         }
     }
     
-    public void retirar(Insumo insumo){
+    public void retirar(Insumo insumo) throws EstoqueInsuficienteException{
         int qtd = getQuantidade(insumo);
         
-        if(qtd > 0){
-            estoque.replace(insumo, qtd - 1);
+        if(qtd <= 0){
+            throw new EstoqueInsuficienteException("Não há unidades de " + insumo + " no almoxarifado.");
         }
+        estoque.put(insumo, qtd - 1);
     }
     
     public void repor(){
@@ -56,6 +58,9 @@ public class Almoxarifado {
     }
     
     public void definirQuantidade(Insumo insumo, int qtd){
+        if(qtd < 0){
+            throw new IllegalArgumentException("A quantidade de " + insumo + " não pode ser negativa.");
+        }
         estoque.put(insumo, qtd);
     }
 }

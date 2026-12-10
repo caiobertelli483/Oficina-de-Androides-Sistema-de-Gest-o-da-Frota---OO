@@ -4,6 +4,8 @@
  */
 package br.ufjf.oficinadeandroides.habilidade;
 
+import br.ufjf.oficinadeandroides.excecao.AndroideDesativadoException;
+
 /**
  * Habilidade especial do modelo Holo.
  * 
@@ -14,5 +16,5 @@ package br.ufjf.oficinadeandroides.habilidade;
  */
 
 public interface Holografico {
-    void projetarHolograma();
+    void projetarHolograma() throws AndroideDesativadoException;
 }
