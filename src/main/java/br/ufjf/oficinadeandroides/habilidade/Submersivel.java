@@ -4,7 +4,17 @@
  */
 package br.ufjf.oficinadeandroides.habilidade;
 
+import br.ufjf.oficinadeandroides.excecao.AndroideDesativadoException;
+
+/**
+ * Habilidade especial do modelo Nautilus.
+ * 
+ * <p>Usar a habilidade exige androide ativo (Integridade maior que 0) e 
+ * conta como uma atividade para a passagem do tempo.</p>
+ * 
+ * @author Davi Souza Mostaro
+ */
 
 public interface Submersivel {
-    
+    void submergir() throws AndroideDesativadoException;
 }
