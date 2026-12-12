@@ -1,16 +1,18 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- */
-
 package br.ufjf.oficinadeandroides.main;
 
+import br.ufjf.oficinadeandroides.oficina.Oficina;
+
 /**
+ * Ponto de entrada do sistema: cria a oficina, carrega os arquivos de dados/ e abre o menu.
  *
- * @author heitortp
+ * @author Caio Bertelli
  */
 public class Main {
 
     public static void main(String[] args) {
-        System.out.println("Hello World!");
+        Oficina oficina = new Oficina();
+        MenuConsole menu = new MenuConsole(oficina);
+        menu.carregarDadosIniciais();
+        menu.executar();
     }
 }
