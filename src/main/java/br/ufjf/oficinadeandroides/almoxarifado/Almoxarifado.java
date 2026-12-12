@@ -43,7 +43,7 @@ public class Almoxarifado {
         for(Insumo insumo : Insumo.values()){
             int quantidade = getQuantidade(insumo);
             if(quantidade < LIMITE_REPOSICAO){
-                estoque.put(insumo, quantidade + QUANTIDADE_RESPOSTA);
+                estoque.put(insumo, quantidade + QUANTIDADE_REPOSTA);
             }
         }
     }
