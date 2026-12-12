@@ -4,10 +4,141 @@
  */
 package br.ufjf.oficinadeandroides.androide;
 
+import br.ufjf.oficinadeandroides.almoxarifado.Insumo;
+import br.ufjf.oficinadeandroides.excecao.AndroideDesativadoException;
+import br.ufjf.oficinadeandroides.habilidade.Submersivel;
+
 /**
  *
- * @author heitortp
+ * @author Davi Souza Mostaro
  */
-public class Nautilus {
+public class Nautilus extends Androide implements Submersivel {
+    public Nautilus(String nome, int idade){
+        super(nome, idade);
+    }
     
+    public Nautilus(String nome, int idade, int nivel, int experiencia,
+            int bateria, int lubrificacao, int estabilidade) {
+        super(nome, idade, nivel, experiencia, bateria, lubrificacao, estabilidade);
+    }
+    
+    @Override
+    public void submergir() throws AndroideDesativadoException {
+        validarAtivo();
+        alterarEstabilidade(10);
+        registrarAtividadeRealizada(false);
+    }
+    
+    @Override
+    protected void aplicarBeneficioFirmware() {
+        alterarBateria(3);
+        alterarEstabilidade(3);
+    }
+    
+    @Override
+    protected boolean aceitaInsumo(Insumo insumo) {
+        return insumo == Insumo.OLEO_SILICONE
+                || insumo == Insumo.GRAXA_ALTA_PRESSAO
+                || insumo == Insumo.KIT_MANUTENCAO;
+    }
+    
+    @Override
+    public String getNomeModelo() {
+        return "Nautilus";
+    }
+    
+    @Override
+    public String getCodigoCsvModelo() {
+        return "NAUTILUS";
+    }
+    
+    @Override
+    protected int getExpBaseTreino() {
+        return 35;
+    }
+
+    @Override
+    protected int getCustoBateriaTreino() {
+        return 15;
+    }
+
+    @Override
+    protected int getCustoLubrificacaoTreino() {
+        return 15;
+    }
+
+    @Override
+    protected int getExpBaseMapeamento() {
+        return 20;
+    }
+
+    @Override
+    protected int getCustoBateriaMapeamento() {
+        return 10;
+    }
+
+    @Override
+    protected int getCustoLubrificacaoMapeamento() {
+        return 10;
+    }
+
+    @Override
+    protected int getDeltaEstabilidadeMapeamento() {
+        return 5;
+    }
+
+    @Override
+    protected int getGanhoEstabilidadeDiagnostico() {
+        return 25;
+    }
+
+    @Override
+    protected int getCustoBateriaDiagnostico() {
+        return 10;
+    }
+
+    @Override
+    protected int getCustoLubrificacaoDiagnostico() {
+        return 5;
+    }
+
+    @Override
+    protected int getGanhoBateriaRecarga() {
+        return 35;
+    }
+
+    @Override
+    protected int getExpBaseCompeticao() {
+        return 60;
+    }
+
+    @Override
+    protected int getCustoBateriaCompeticao() {
+        return 20;
+    }
+
+    @Override
+    protected int getCustoLubrificacaoCompeticao() {
+        return 20;
+    }
+
+    @Override
+    protected int getDeltaEstabilidadeCompeticao() {
+        return 10;
+    }
+
+    @Override
+    protected int getDesgasteBateriaTurno() {
+        return 4;
+    }
+
+    @Override
+    protected int getDesgasteLubrificacaoTurno() {
+        return 3;
+    }
+
+    @Override
+    protected int getDesgasteEstabilidadeTurno() {
+        return 2;
+    }
 }
