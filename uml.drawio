@@ -1,11 +1,11 @@
 <mxfile host="Electron">
   <diagram name="Diagrama de Classes - Oficina de Androides" id="Kp38tGzYk76x8LeWfKJy">
-    <mxGraphModel dx="1030" dy="636" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2600" pageHeight="2000" math="0" shadow="0">
+    <mxGraphModel dx="2060" dy="1272" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2700" pageHeight="2100" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
         <mxCell id="pkg_habilidade" parent="1" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=100;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;" value="habilidade" vertex="1">
-          <mxGeometry height="190" width="1280" x="40" y="40" as="geometry" />
+          <mxGeometry height="180" width="1280" x="40" y="40" as="geometry" />
         </mxCell>
         <mxCell id="int_voador" parent="pkg_habilidade" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="&lt;&lt;interface&gt;&gt;&#xa;Voador" vertex="1">
           <mxGeometry height="80" width="220" x="20" y="45" as="geometry" />
@@ -38,7 +38,7 @@
           <mxGeometry height="30" width="220" y="40" as="geometry" />
         </mxCell>
         <mxCell id="pkg_androide" parent="1" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=100;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;" value="androide" vertex="1">
-          <mxGeometry height="960" width="1540" x="40" y="270" as="geometry" />
+          <mxGeometry height="980" width="1540" x="40" y="250" as="geometry" />
         </mxCell>
         <mxCell id="enum_integridade" parent="pkg_androide" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;&lt;enumeration&gt;&gt;&#xa;EstadoIntegridade" vertex="1">
           <mxGeometry height="120" width="180" x="20" y="45" as="geometry" />
@@ -83,7 +83,7 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="cls_androide" parent="pkg_androide" style="swimlane;fontStyle=3;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#e1d5e7;strokeColor=#9673a6;" value="&lt;&lt;abstract&gt;&gt;&#xa;Androide" vertex="1">
-          <mxGeometry height="470" width="460" x="460" y="45" as="geometry" />
+          <mxGeometry height="510" width="460" x="460" y="35" as="geometry" />
         </mxCell>
         <mxCell id="cls_androide_a" parent="cls_androide" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="- nome: String&#xa;- idade: int&#xa;- nivel: int&#xa;- experiencia: int&#xa;- bateria: int&#xa;- lubrificacao: int&#xa;- estabilidade: int&#xa;- ultimaAtividadeRecarga: boolean&#xa;- competicoesDisputadas: Set&lt;Integer&gt;" vertex="1">
           <mxGeometry height="145" width="460" y="40" as="geometry" />
@@ -91,17 +91,17 @@
         <mxCell id="cls_androide_sep" parent="cls_androide" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
           <mxGeometry height="8" width="460" y="185" as="geometry" />
         </mxCell>
-        <mxCell id="cls_androide_m" parent="cls_androide" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ getIntegridade(): int&#xa;+ isAtivo(): boolean&#xa;+ getModificadorNivel(): int&#xa;+ getEstadoIntegridade(): EstadoIntegridade&#xa;+ getEstadoBateria(): EstadoBateria&#xa;+ getEstadoLubrificacao(): EstadoLubrificacao&#xa;+ getEstadoEstabilidade(): EstadoEstabilidade&#xa;+ exibirInformacoes(): String&#xa;+ exibirEstadoAtual(): String&#xa;+ treinarNoCircuito(): void&#xa;+ mapearSetor(): void&#xa;+ executarDiagnostico(): void&#xa;+ lubrificar(insumo: Insumo): void&#xa;+ recarregar(): void&#xa;+ disputarCompeticao(): void&#xa;+ sofrerDesgasteTurno(): void&#xa;# adicionarExperiencia(qtd: int): void&#xa;# abstract aplicarBeneficioFirmware(): void&#xa;# abstract aceitaInsumo(insumo: Insumo): boolean&#xa;+ equals(o: Object): boolean&#xa;+ hashCode(): int" vertex="1">
-          <mxGeometry height="277" width="460" y="193" as="geometry" />
+        <mxCell id="cls_androide_m" parent="cls_androide" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ getIntegridade(): int&#xa;+ isAtivo(): boolean&#xa;+ getModificadorNivel(): int&#xa;+ getEstadoIntegridade(): EstadoIntegridade&#xa;+ getEstadoBateria(): EstadoBateria&#xa;+ getEstadoLubrificacao(): EstadoLubrificacao&#xa;+ getEstadoEstabilidade(): EstadoEstabilidade&#xa;+ exibirInformacoes(): String&#xa;+ exibirEstadoAtual(): String&#xa;+ treinarNoCircuito(): void&#xa;+ mapearSetor(): void&#xa;+ executarDiagnostico(): void&#xa;+ lubrificar(insumo: Insumo): void&#xa;+ recarregar(): void&#xa;+ disputarCompeticao(): void&#xa;+ sofrerDesgasteTurno(): void&#xa;+ abstract getNomeModelo(): String&#xa;+ abstract getCodigoCsvModelo(): String&#xa;# adicionarExperiencia(qtd: int): void&#xa;# abstract aplicarBeneficioFirmware(): void&#xa;# abstract aceitaInsumo(insumo: Insumo): boolean&#xa;+ equals(o: Object): boolean&#xa;+ hashCode(): int" vertex="1">
+          <mxGeometry height="317" width="460" y="193" as="geometry" />
         </mxCell>
         <mxCell id="cls_falcao" parent="pkg_androide" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="Falcao" vertex="1">
-          <mxGeometry height="120" width="250" x="30" y="570" as="geometry" />
+          <mxGeometry height="140" width="250" x="30" y="590" as="geometry" />
         </mxCell>
-        <mxCell id="cls_falcao_m" parent="cls_falcao" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ voar(): void&#xa;# aplicarBeneficioFirmware(): void&#xa;# aceitaInsumo(insumo: Insumo): boolean" vertex="1">
-          <mxGeometry height="85" width="250" y="28" as="geometry" />
+        <mxCell id="cls_falcao_m" parent="cls_falcao" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ voar(): void&#xa;+ getNomeModelo(): String&#xa;+ getCodigoCsvModelo(): String&#xa;# aplicarBeneficioFirmware(): void&#xa;# aceitaInsumo(insumo: Insumo): boolean" vertex="1">
+          <mxGeometry height="105" width="250" y="28" as="geometry" />
         </mxCell>
         <mxCell id="cls_falcao_orbital" parent="pkg_androide" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="FalcaoOrbital" vertex="1">
-          <mxGeometry height="140" width="250" x="30" y="760" as="geometry" />
+          <mxGeometry height="165" width="250" x="30" y="780" as="geometry" />
         </mxCell>
         <mxCell id="cls_falcao_orbital_a" parent="cls_falcao_orbital" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="- faixasReforcoUsadas: Set&lt;Integer&gt;" vertex="1">
           <mxGeometry height="28" width="250" y="28" as="geometry" />
@@ -109,104 +109,113 @@
         <mxCell id="cls_falcao_orbital_sep" parent="cls_falcao_orbital" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
           <mxGeometry height="8" width="250" y="56" as="geometry" />
         </mxCell>
-        <mxCell id="cls_falcao_orbital_m" parent="cls_falcao_orbital" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ aprenderPorReforco(): void&#xa;# aceitaInsumo(insumo: Insumo): boolean" vertex="1">
-          <mxGeometry height="65" width="250" y="64" as="geometry" />
+        <mxCell id="cls_falcao_orbital_m" parent="cls_falcao_orbital" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ aprenderPorReforco(): void&#xa;+ getNomeModelo(): String&#xa;+ getCodigoCsvModelo(): String&#xa;# aceitaInsumo(insumo: Insumo): boolean" vertex="1">
+          <mxGeometry height="90" width="250" y="64" as="geometry" />
         </mxCell>
         <mxCell id="cls_holo" parent="pkg_androide" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="Holo" vertex="1">
-          <mxGeometry height="120" width="260" x="330" y="570" as="geometry" />
+          <mxGeometry height="140" width="260" x="330" y="590" as="geometry" />
         </mxCell>
-        <mxCell id="cls_holo_m" parent="cls_holo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ projetarHolograma(): void&#xa;# aplicarBeneficioFirmware(): void&#xa;# aceitaInsumo(insumo: Insumo): boolean" vertex="1">
-          <mxGeometry height="85" width="260" y="28" as="geometry" />
+        <mxCell id="cls_holo_m" parent="cls_holo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ projetarHolograma(): void&#xa;+ getNomeModelo(): String&#xa;+ getCodigoCsvModelo(): String&#xa;# aplicarBeneficioFirmware(): void&#xa;# aceitaInsumo(insumo: Insumo): boolean" vertex="1">
+          <mxGeometry height="105" width="260" y="28" as="geometry" />
         </mxCell>
         <mxCell id="cls_sentinela" parent="pkg_androide" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="Sentinela" vertex="1">
-          <mxGeometry height="110" width="260" x="630" y="570" as="geometry" />
+          <mxGeometry height="125" width="260" x="630" y="590" as="geometry" />
         </mxCell>
-        <mxCell id="cls_sentinela_m" parent="cls_sentinela" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="# aplicarBeneficioFirmware(): void&#xa;# aceitaInsumo(insumo: Insumo): boolean" vertex="1">
-          <mxGeometry height="70" width="260" y="28" as="geometry" />
+        <mxCell id="cls_sentinela_m" parent="cls_sentinela" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ getNomeModelo(): String&#xa;+ getCodigoCsvModelo(): String&#xa;# aplicarBeneficioFirmware(): void&#xa;# aceitaInsumo(insumo: Insumo): boolean" vertex="1">
+          <mxGeometry height="90" width="260" y="28" as="geometry" />
         </mxCell>
         <mxCell id="cls_nautilus" parent="pkg_androide" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="Nautilus" vertex="1">
-          <mxGeometry height="120" width="260" x="930" y="570" as="geometry" />
+          <mxGeometry height="140" width="260" x="930" y="590" as="geometry" />
         </mxCell>
-        <mxCell id="cls_nautilus_m" parent="cls_nautilus" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ submergir(): void&#xa;# aplicarBeneficioFirmware(): void&#xa;# aceitaInsumo(insumo: Insumo): boolean" vertex="1">
-          <mxGeometry height="85" width="260" y="28" as="geometry" />
+        <mxCell id="cls_nautilus_m" parent="cls_nautilus" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ submergir(): void&#xa;+ getNomeModelo(): String&#xa;+ getCodigoCsvModelo(): String&#xa;# aplicarBeneficioFirmware(): void&#xa;# aceitaInsumo(insumo: Insumo): boolean" vertex="1">
+          <mxGeometry height="105" width="260" y="28" as="geometry" />
         </mxCell>
         <mxCell id="cls_tita" parent="pkg_androide" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#d5e8d4;strokeColor=#82b366;" value="Tita" vertex="1">
-          <mxGeometry height="120" width="270" x="1230" y="570" as="geometry" />
+          <mxGeometry height="140" width="270" x="1230" y="590" as="geometry" />
         </mxCell>
-        <mxCell id="cls_tita_m" parent="cls_tita" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ executarAutoReparo(): void&#xa;# aplicarBeneficioFirmware(): void&#xa;# aceitaInsumo(insumo: Insumo): boolean" vertex="1">
-          <mxGeometry height="85" width="270" y="28" as="geometry" />
+        <mxCell id="cls_tita_m" parent="cls_tita" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ executarAutoReparo(): void&#xa;+ getNomeModelo(): String&#xa;+ getCodigoCsvModelo(): String&#xa;# aplicarBeneficioFirmware(): void&#xa;# aceitaInsumo(insumo: Insumo): boolean" vertex="1">
+          <mxGeometry height="105" width="270" y="28" as="geometry" />
         </mxCell>
         <mxCell id="pkg_almoxarifado" parent="1" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=100;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;" value="almoxarifado" vertex="1">
-          <mxGeometry height="440" width="600" x="1630" y="270" as="geometry" />
+          <mxGeometry height="330" width="600" x="1630" y="250" as="geometry" />
         </mxCell>
         <mxCell id="enum_insumo" parent="pkg_almoxarifado" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=40;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#fff2cc;strokeColor=#d6b656;" value="&lt;&lt;enumeration&gt;&gt;&#xa;Insumo" vertex="1">
           <mxGeometry height="230" width="240" x="20" y="45" as="geometry" />
         </mxCell>
-        <mxCell id="enum_insumo_v" parent="enum_insumo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="OLEO_SINTETICO (+20)&#xa;OLEO_AVIACAO (+35)&#xa;LUBRIFICANTE_GRAFITE (+20)&#xa;OLEO_SILICONE (+35)&#xa;GRAXA_LITIO (+20)&#xa;GRAXA_ALTA_PRESSAO (+35)&#xa;KIT_MANUTENCAO (+50)&#xa;- bonusLubrificacao: int&#xa;+ getBonusLubrificacao(): int" vertex="1">
+        <mxCell id="enum_insumo_v" parent="enum_insumo" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="OLEO_SINTETICO(20)&#xa;OLEO_AVIACAO(35)&#xa;LUBRIFICANTE_GRAFITE(20)&#xa;OLEO_SILICONE(35)&#xa;GRAXA_LITIO(20)&#xa;GRAXA_ALTA_PRESSAO(35)&#xa;KIT_MANUTENCAO(50)&#xa;- bonusLubrificacao: int&#xa;+ getBonusLubrificacao(): int" vertex="1">
           <mxGeometry height="180" width="240" y="40" as="geometry" />
         </mxCell>
         <mxCell id="cls_almoxarifado" parent="pkg_almoxarifado" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Almoxarifado" vertex="1">
-          <mxGeometry height="170" width="280" x="290" y="45" as="geometry" />
+          <mxGeometry height="200" width="280" x="290" y="45" as="geometry" />
         </mxCell>
-        <mxCell id="cls_almoxarifado_a" parent="cls_almoxarifado" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="- estoque: Map&lt;Insumo, Integer&gt;" vertex="1">
-          <mxGeometry height="30" width="280" y="28" as="geometry" />
+        <mxCell id="cls_almoxarifado_a" parent="cls_almoxarifado" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="- LIMITE_REPOSICAO: int = 3 (static)&#xa;- QUANTIDADE_RESPOSTA: int = 5 (static)&#xa;- estoque: Map&lt;Insumo, Integer&gt;" vertex="1">
+          <mxGeometry height="60" width="280" y="28" as="geometry" />
         </mxCell>
         <mxCell id="cls_almoxarifado_sep" parent="cls_almoxarifado" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
-          <mxGeometry height="8" width="280" y="58" as="geometry" />
+          <mxGeometry height="8" width="280" y="88" as="geometry" />
         </mxCell>
         <mxCell id="cls_almoxarifado_m" parent="cls_almoxarifado" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ retirar(insumo: Insumo): void&#xa;+ repor(): void&#xa;+ getQuantidade(insumo: Insumo): int&#xa;+ definirQuantidade(insumo: Insumo, qtd: int): void" vertex="1">
-          <mxGeometry height="90" width="280" y="66" as="geometry" />
+          <mxGeometry height="90" width="280" y="96" as="geometry" />
         </mxCell>
         <mxCell id="pkg_oficina" parent="1" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=100;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;" value="oficina" vertex="1">
-          <mxGeometry height="480" width="760" x="1630" y="750" as="geometry" />
+          <mxGeometry height="610" width="840" x="1630" y="620" as="geometry" />
         </mxCell>
         <mxCell id="cls_oficina" parent="pkg_oficina" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Oficina" vertex="1">
-          <mxGeometry height="390" width="420" x="20" y="45" as="geometry" />
+          <mxGeometry height="520" width="460" x="20" y="45" as="geometry" />
         </mxCell>
-        <mxCell id="cls_oficina_a" parent="cls_oficina" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="- frota: List&lt;Androide&gt;&#xa;- almoxarifado: Almoxarifado&#xa;- relogio: RelogioOficina&#xa;- totalAndroidesCriados: int" vertex="1">
-          <mxGeometry height="75" width="420" y="28" as="geometry" />
+        <mxCell id="cls_oficina_a" parent="cls_oficina" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ MODELOS: String[] (static)&#xa;- androides: List&lt;Androide&gt;&#xa;- almoxarifado: Almoxarifado&#xa;- relogio: RelogioOficina&#xa;- totalCriados: int" vertex="1">
+          <mxGeometry height="90" width="460" y="28" as="geometry" />
         </mxCell>
         <mxCell id="cls_oficina_sep" parent="cls_oficina" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
-          <mxGeometry height="8" width="420" y="103" as="geometry" />
+          <mxGeometry height="8" width="460" y="118" as="geometry" />
         </mxCell>
-        <mxCell id="cls_oficina_m" parent="cls_oficina" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ cadastrarAndroide(a: Androide): boolean&#xa;+ removerAndroide(indice: int): void&#xa;+ listarAndroides(): List&lt;Androide&gt;&#xa;+ executarTreino(a: Androide): void&#xa;+ executarMapeamento(a: Androide): void&#xa;+ executarDiagnostico(a: Androide): void&#xa;+ executarLubrificacao(a: Androide, insumo: Insumo): void&#xa;+ executarRecarga(a: Androide): void&#xa;+ executarCompeticao(a: Androide): void&#xa;+ executarHabilidadeEspecial(a: Androide): void&#xa;+ reporAlmoxarifado(): void&#xa;+ gerarEstatisticas(): Estatisticas&#xa;- registrarUnidadeTempo(): void" vertex="1">
-          <mxGeometry height="270" width="420" y="111" as="geometry" />
+        <mxCell id="cls_oficina_m" parent="cls_oficina" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ static criarAndroide(...): Androide&#xa;+ adicionarAndroide(a: Androide): boolean&#xa;+ removerAndroide(a: Androide): void&#xa;+ getAndroides(): List&lt;Androide&gt;&#xa;+ getTotalCriados(): int&#xa;+ getAlmoxarifado(): Almoxarifado&#xa;+ getRelogio(): RelogioOficina&#xa;+ treinar(a: Androide): boolean&#xa;+ mapearSetor(a: Androide): boolean&#xa;+ executarDiagnostico(a: Androide): boolean&#xa;+ lubrificar(a: Androide, i: Insumo): boolean&#xa;+ recarregar(a: Androide): boolean&#xa;+ disputarCompeticao(a: Androide): boolean&#xa;+ getHabilidades(a: Androide): List&lt;String&gt;&#xa;+ usarHabilidade(a: Androide, h: String): boolean&#xa;- passarTempo(): boolean&#xa;+ reporAlmoxarifado(): void" vertex="1">
+          <mxGeometry height="380" width="460" y="126" as="geometry" />
         </mxCell>
         <mxCell id="cls_relogio" parent="pkg_oficina" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="RelogioOficina" vertex="1">
-          <mxGeometry height="170" width="260" x="470" y="45" as="geometry" />
+          <mxGeometry height="185" width="300" x="510" y="45" as="geometry" />
         </mxCell>
-        <mxCell id="cls_relogio_a" parent="cls_relogio" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="- turnoAtual: int&#xa;- unidadesNoTurno: int" vertex="1">
-          <mxGeometry height="45" width="260" y="28" as="geometry" />
+        <mxCell id="cls_relogio_a" parent="cls_relogio" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ UNIDADES_POR_TURNO: int = 5 (static)&#xa;- turnoAtual: int&#xa;- unidadesNoTurno: int" vertex="1">
+          <mxGeometry height="60" width="300" y="28" as="geometry" />
         </mxCell>
         <mxCell id="cls_relogio_sep" parent="cls_relogio" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
-          <mxGeometry height="8" width="260" y="73" as="geometry" />
+          <mxGeometry height="8" width="300" y="88" as="geometry" />
         </mxCell>
         <mxCell id="cls_relogio_m" parent="cls_relogio" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ avancarUnidadeTempo(): boolean&#xa;+ getTurnoAtual(): int&#xa;+ getUnidadesNoTurno(): int" vertex="1">
-          <mxGeometry height="75" width="260" y="81" as="geometry" />
+          <mxGeometry height="75" width="300" y="96" as="geometry" />
         </mxCell>
         <mxCell id="cls_estatisticas" parent="pkg_oficina" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Estatisticas" vertex="1">
-          <mxGeometry height="190" width="260" x="470" y="245" as="geometry" />
+          <mxGeometry height="230" width="300" x="510" y="265" as="geometry" />
         </mxCell>
-        <mxCell id="cls_estatisticas_a" parent="cls_estatisticas" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="- totalCriados: int&#xa;- qtdPorModelo: Map&lt;String, Integer&gt;&#xa;- maiorNivel: Androide&#xa;- menorNivel: Androide&#xa;- ativos: int&#xa;- desativados: int&#xa;- turnoAtual: int&#xa;- unidadesTurno: int" vertex="1">
-          <mxGeometry height="150" width="260" y="28" as="geometry" />
+        <mxCell id="cls_estatisticas_a" parent="cls_estatisticas" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="- oficina: Oficina" vertex="1">
+          <mxGeometry height="30" width="300" y="28" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_estatisticas_sep" parent="cls_estatisticas" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
+          <mxGeometry height="8" width="300" y="58" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_estatisticas_m" parent="cls_estatisticas" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ contarPorModelo(modelo: String): int&#xa;+ contarAtivos(): int&#xa;+ contarDesativados(): int&#xa;+ getMaiorNivel(): Androide&#xa;+ getMenorNivel(): Androide&#xa;+ getIndicadores(): Map&lt;String, String&gt;&#xa;- descrever(a: Androide): String" vertex="1">
+          <mxGeometry height="150" width="300" y="66" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_est_oficina" edge="1" parent="pkg_oficina" source="cls_estatisticas" style="endArrow=open;endFill=0;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;" target="cls_oficina" value="1">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="pkg_arquivo" parent="1" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=100;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;" value="arquivo" vertex="1">
-          <mxGeometry height="240" width="820" x="40" y="1280" as="geometry" />
+          <mxGeometry height="260" width="820" x="40" y="1280" as="geometry" />
         </mxCell>
         <mxCell id="cls_leitor" parent="pkg_arquivo" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="LeitorCSV" vertex="1">
-          <mxGeometry height="150" width="380" x="20" y="45" as="geometry" />
+          <mxGeometry height="180" width="380" x="20" y="45" as="geometry" />
         </mxCell>
-        <mxCell id="cls_leitor_m" parent="cls_leitor" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ static lerLinhas(caminho: Path): List&lt;String[]&gt;&#xa;+ static importarAndroides(caminho: Path, oficina: Oficina): void&#xa;+ static importarEstoque(caminho: Path, almox: Almoxarifado): void" vertex="1">
-          <mxGeometry height="110" width="380" y="28" as="geometry" />
+        <mxCell id="cls_leitor_m" parent="cls_leitor" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="- static lerLinhas(p: Path, col: int, av: List): List&#xa;+ static lerAndroides(p: Path, av: List): List&lt;Androide&gt;&#xa;+ static lerEstoque(p: Path, av: List): Map&lt;Insumo, Integer&gt;&#xa;- static modeloValido(m: String): boolean&#xa;- static lerInsumo(t: String): Insumo&#xa;- static lerNumero(...): int" vertex="1">
+          <mxGeometry height="140" width="380" y="28" as="geometry" />
         </mxCell>
         <mxCell id="cls_escritor" parent="pkg_arquivo" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="EscritorCSV" vertex="1">
           <mxGeometry height="150" width="380" x="420" y="45" as="geometry" />
         </mxCell>
-        <mxCell id="cls_escritor_m" parent="cls_escritor" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ static exportarAndroides(frota: List&lt;Androide&gt;): Path&#xa;+ static exportarEstatisticas(est: Estatisticas): Path&#xa;- static gerarCaminhoUnico(prefixo: String): Path" vertex="1">
+        <mxCell id="cls_escritor_m" parent="cls_escritor" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ static exportarAndroides(a: List&lt;Androide&gt;): Path&#xa;+ static exportarEstatisticas(ind: Map): Path&#xa;- static escrever(pref: String, linhas: List): Path" vertex="1">
           <mxGeometry height="110" width="380" y="28" as="geometry" />
         </mxCell>
-        <mxCell id="pkg_app" parent="1" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=100;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;" value="app" vertex="1">
-          <mxGeometry height="240" width="680" x="900" y="1280" as="geometry" />
+        <mxCell id="pkg_app" parent="1" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=100;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;" value="main" vertex="1">
+          <mxGeometry height="260" width="680" x="900" y="1280" as="geometry" />
         </mxCell>
         <mxCell id="cls_main" parent="pkg_app" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="Main" vertex="1">
           <mxGeometry height="100" width="230" x="20" y="45" as="geometry" />
@@ -215,34 +224,52 @@
           <mxGeometry height="60" width="230" y="28" as="geometry" />
         </mxCell>
         <mxCell id="cls_menu" parent="pkg_app" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=28;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;fillColor=#dae8fc;strokeColor=#6c8ebf;" value="MenuConsole" vertex="1">
-          <mxGeometry height="160" width="370" x="280" y="45" as="geometry" />
+          <mxGeometry height="180" width="370" x="280" y="45" as="geometry" />
         </mxCell>
-        <mxCell id="cls_menu_a" parent="cls_menu" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="- oficina: Oficina&#xa;- scanner: Scanner" vertex="1">
-          <mxGeometry height="45" width="370" y="28" as="geometry" />
+        <mxCell id="cls_menu_a" parent="cls_menu" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="- oficina: Oficina&#xa;- estatisticas: Estatisticas&#xa;- scanner: Scanner" vertex="1">
+          <mxGeometry height="60" width="370" y="28" as="geometry" />
         </mxCell>
         <mxCell id="cls_menu_sep" parent="cls_menu" style="line;strokeWidth=1;fillColor=none;align=left;verticalAlign=middle;spacingTop=-1;spacingLeft=3;spacingRight=3;rotatable=0;labelPosition=right;points=[];portConstraint=eastwest;" value="" vertex="1">
-          <mxGeometry height="8" width="370" y="73" as="geometry" />
+          <mxGeometry height="8" width="370" y="88" as="geometry" />
         </mxCell>
-        <mxCell id="cls_menu_m" parent="cls_menu" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ iniciar(): void&#xa;- exibirMenuPrincipal(): void&#xa;- processarOpcao(opcao: int): void" vertex="1">
-          <mxGeometry height="70" width="370" y="81" as="geometry" />
+        <mxCell id="cls_menu_m" parent="cls_menu" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=top;spacingLeft=4;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;" value="+ carregarDadosIniciais(): void&#xa;+ executar(): void&#xa;- mostrarMenu(): void" vertex="1">
+          <mxGeometry height="75" width="370" y="96" as="geometry" />
         </mxCell>
         <mxCell id="pkg_excecao" parent="1" style="shape=folder;fontStyle=1;spacingTop=10;tabWidth=100;tabHeight=20;tabPosition=left;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#666666;verticalAlign=top;align=left;spacingLeft=10;" value="excecao" vertex="1">
-          <mxGeometry height="240" width="760" x="1630" y="1280" as="geometry" />
+          <mxGeometry height="260" width="840" x="1630" y="1280" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_exc_base" parent="pkg_excecao" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" value="OficinaException" vertex="1">
+          <mxGeometry height="40" width="220" x="300" y="40" as="geometry" />
         </mxCell>
         <mxCell id="cls_exc1" parent="pkg_excecao" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" value="AndroideDesativadoException" vertex="1">
-          <mxGeometry height="40" width="220" x="20" y="45" as="geometry" />
+          <mxGeometry height="40" width="230" x="20" y="120" as="geometry" />
         </mxCell>
         <mxCell id="cls_exc2" parent="pkg_excecao" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" value="RequisitoAtividadeException" vertex="1">
-          <mxGeometry height="40" width="220" x="260" y="45" as="geometry" />
+          <mxGeometry height="40" width="230" x="295" y="120" as="geometry" />
         </mxCell>
         <mxCell id="cls_exc3" parent="pkg_excecao" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" value="EstoqueInsuficienteException" vertex="1">
-          <mxGeometry height="40" width="230" x="500" y="45" as="geometry" />
+          <mxGeometry height="40" width="240" x="570" y="120" as="geometry" />
         </mxCell>
         <mxCell id="cls_exc4" parent="pkg_excecao" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" value="InsumoIncompativelException" vertex="1">
-          <mxGeometry height="40" width="220" x="20" y="110" as="geometry" />
+          <mxGeometry height="40" width="230" x="150" y="190" as="geometry" />
         </mxCell>
         <mxCell id="cls_exc5" parent="pkg_excecao" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;fontStyle=1;" value="ArquivoInvalidoException" vertex="1">
-          <mxGeometry height="40" width="220" x="260" y="110" as="geometry" />
+          <mxGeometry height="40" width="230" x="440" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_exc1" edge="1" parent="pkg_excecao" source="cls_exc1" style="endArrow=block;endFill=0;endSize=12;html=1;edgeStyle=orthogonalEdgeStyle;" target="cls_exc_base">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_exc2" edge="1" parent="pkg_excecao" source="cls_exc2" style="endArrow=block;endFill=0;endSize=12;html=1;edgeStyle=orthogonalEdgeStyle;" target="cls_exc_base">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_exc3" edge="1" parent="pkg_excecao" source="cls_exc3" style="endArrow=block;endFill=0;endSize=12;html=1;edgeStyle=orthogonalEdgeStyle;" target="cls_exc_base">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_exc4" edge="1" parent="pkg_excecao" source="cls_exc4" style="endArrow=block;endFill=0;endSize=12;html=1;edgeStyle=orthogonalEdgeStyle;" target="cls_exc_base">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_exc5" edge="1" parent="pkg_excecao" source="cls_exc5" style="endArrow=block;endFill=0;endSize=12;html=1;edgeStyle=orthogonalEdgeStyle;" target="cls_exc_base">
+          <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="rel_her_falcao" edge="1" parent="1" source="cls_falcao" style="endArrow=block;endFill=0;endSize=12;html=1;edgeStyle=orthogonalEdgeStyle;" target="cls_androide">
           <mxGeometry relative="1" as="geometry" />
@@ -277,7 +304,7 @@
         <mxCell id="rel_imp_autodidata" edge="1" parent="1" source="cls_falcao_orbital" style="endArrow=block;endFill=0;endSize=12;dashed=1;html=1;edgeStyle=orthogonalEdgeStyle;" target="int_autodidata">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
-        <mxCell id="rel_oficina_frota" edge="1" parent="1" source="cls_oficina" style="endArrow=open;endFill=0;startArrow=diamondThin;startFill=0;endSize=10;startSize=12;html=1;edgeStyle=orthogonalEdgeStyle;" target="cls_androide" value="1..*">
+        <mxCell id="rel_oficina_frota" edge="1" parent="1" source="cls_oficina" style="endArrow=open;endFill=0;startArrow=diamondThin;startFill=0;endSize=10;startSize=12;html=1;edgeStyle=orthogonalEdgeStyle;" target="cls_androide" value="0..*">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="rel_oficina_almox" edge="1" parent="1" source="cls_oficina" style="endArrow=open;endFill=0;startArrow=diamondThin;startFill=1;endSize=10;startSize=12;html=1;edgeStyle=orthogonalEdgeStyle;" target="cls_almoxarifado" value="1">
@@ -290,6 +317,9 @@
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="rel_menu_oficina" edge="1" parent="1" source="cls_menu" style="endArrow=open;endFill=0;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;" target="cls_oficina" value="1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="rel_menu_estatisticas" edge="1" parent="1" source="cls_menu" style="endArrow=open;endFill=0;startArrow=diamondThin;startFill=1;endSize=10;startSize=12;html=1;edgeStyle=orthogonalEdgeStyle;" target="cls_estatisticas" value="1">
           <mxGeometry relative="1" as="geometry" />
         </mxCell>
         <mxCell id="rel_main_menu" edge="1" parent="1" source="cls_main" style="endArrow=open;endFill=0;dashed=1;endSize=10;html=1;edgeStyle=orthogonalEdgeStyle;" target="cls_menu">

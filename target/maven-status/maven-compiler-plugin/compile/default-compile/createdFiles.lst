@@ -24,7 +24,9 @@ br/ufjf/oficinadeandroides/androide/Sentinela.class
 br/ufjf/oficinadeandroides/androide/EstadoBateria.class
 br/ufjf/oficinadeandroides/oficina/RelogioOficina.class
 br/ufjf/oficinadeandroides/habilidade/Submersivel.class
+br/ufjf/oficinadeandroides/androide/EstadoAtributo.class
 br/ufjf/oficinadeandroides/androide/Androide.class
+br/ufjf/oficinadeandroides/excecao/OficinaException.class
 br/ufjf/oficinadeandroides/almoxarifado/Almoxarifado.class
 br/ufjf/oficinadeandroides/androide/Tita.class
 br/ufjf/oficinadeandroides/excecao/AndroideDesativadoException.class
