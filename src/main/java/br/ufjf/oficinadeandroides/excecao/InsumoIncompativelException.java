@@ -1,13 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package br.ufjf.oficinadeandroides.excecao;
 
 /**
+ * Lançada quando o insumo escolhido não é compatível com o modelo do androide.
  *
- * @author heitortp
+ * @author Caio Bertelli
  */
-public class InsumoIncompativelException {
-    
+public class InsumoIncompativelException extends OficinaException {
+
+    public InsumoIncompativelException(String mensagem) {
+        super(mensagem);
+    }
 }

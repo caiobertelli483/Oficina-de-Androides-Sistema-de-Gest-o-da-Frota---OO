@@ -1,13 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package br.ufjf.oficinadeandroides.excecao;
 
 /**
+ * Lançada quando o androide não cumpre os requisitos de uma atividade.
  *
- * @author heitortp
+ * @author Caio Bertelli
  */
-public class RequisitoAtividadeException {
-    
+public class RequisitoAtividadeException extends OficinaException {
+
+    public RequisitoAtividadeException(String mensagem) {
+        super(mensagem);
+    }
 }
