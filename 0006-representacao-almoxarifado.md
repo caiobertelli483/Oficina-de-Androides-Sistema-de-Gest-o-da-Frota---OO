@@ -3,7 +3,7 @@
 Status: Proposta
 Data: 2026-12-10
 Autor principal: Davi Souza Mostaro (202535004)
-Revisor: Heitor Tetzner Pereira (MATRÍCULA)
+Revisor: Heitor Tetzner Pereira (202535008)
 
 ## Contexto
 O sistema precisa guardar a quantidade de cada um dos 7 insumos, retirar uma
