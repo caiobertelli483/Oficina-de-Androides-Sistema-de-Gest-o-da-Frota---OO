@@ -1,6 +1,6 @@
 # ADR 0006 – Representação do almoxarifado
 
-Status: Proposta
+Status: Aceita
 Data: 2026-12-10
 Autor principal: Davi Souza Mostaro (202535004)
 Revisor: Heitor Tetzner Pereira (202535008)
