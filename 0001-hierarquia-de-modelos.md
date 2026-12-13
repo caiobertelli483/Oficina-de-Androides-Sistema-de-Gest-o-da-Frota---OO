@@ -2,7 +2,7 @@
 
 Status: Aceita
 Data: 2026-12-11
-Autor principal: Heitor Tetzner Pereira (Matrícula)
+Autor principal: Heitor Tetzner Pereira (202535008)
 Revisor: Nome do Integrante 3 (Matrícula)
 
 ## Contexto
