@@ -3,7 +3,7 @@
 Status: Proposta
 Data: 2026-12-10
 Autor principal: Davi Souza Mostaro (202535004)
-Revisor: Caio Bertelli (MATRÍCULA)
+Revisor: Caio Bertelli (202465563B)
 
 ## Contexto
 Cada atividade bem-sucedida consome uma unidade de tempo, e cinco unidades
