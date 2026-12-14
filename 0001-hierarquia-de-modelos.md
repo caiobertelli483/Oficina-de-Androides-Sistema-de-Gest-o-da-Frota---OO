@@ -3,7 +3,7 @@
 Status: Aceita
 Data: 2026-12-11
 Autor principal: Heitor Tetzner Pereira (202535008)
-Revisor: Nome do Integrante 3 (Matrícula)
+Revisor: Caio Bertelli (202465563B)
 
 ## Contexto
 O sistema precisa representar seis modelos de androides (Falcão, Falcão Orbital, Holo, Sentinela, Nautilus e Titã), sendo que nenhum objeto pode ser instanciado como um "Androide" genérico. Além disso, o Falcão Orbital compartilha os mesmos atributos e valores de atividades do Falcão comum, mas possui habilidades e regras de lubrificação próprias. Também é exigido o uso de enumeradores (Enum) para representar os estados de integridade, bateria, lubrificação e estabilidade.
