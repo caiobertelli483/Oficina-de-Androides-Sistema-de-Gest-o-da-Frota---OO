@@ -3,7 +3,7 @@
 Status: Aceita
 Data: 2026-12-11
 Autor principal: Heitor Tetzner Pereira (202535008)
-Revisor: Nome do Integrante 3 (Matrícula)
+Revisor: Caio Bertelli (202465563B)
 
 ## Contexto
 A especificação determina que androides que possuam todos os atributos iguais devem ser tratados como o mesmo androide, e o sistema não pode manter registros duplicados na frota, seja no carregamento inicial, na importação de CSV ou no cadastro manual.
